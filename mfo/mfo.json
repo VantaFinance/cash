@@ -1,137 +1,106 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Abstract MFO",
+    "title": "Документация абстрактной МФО",
     "description": {
       "$ref": "./mfo.md"
     },
     "version": "0.1"
   },
-  "webhooks": {
+  "x-events": {
     "onUpdatedScoring": {
-      "post": {
-        "summary": "Нотификация изменения состояния скоринга",
-        "description": "Данная нотификация срабатывает при изменения состояния скоринга",
-        "tags": [
-          "События скоринга заявки"
+      "group": "События заявки",
+      "summary": "Нотификация изменения состояния скоринга",
+      "description": "Данная нотификация срабатывает при изменения состояния скоринга",
+      "payload": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "type"
         ],
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "applicationId",
-                  "type"
-                ],
-                "properties": {
-                  "type": {
-                    "description": "Тип нотификации",
-                    "type": "string",
-                    "examples": [
-                      "UpdatedScoringNotification"
-                    ]
-                  },
-                  "applicationId": {
-                    "description": "Идентификатор заявки",
-                    "$ref": "#/components/schemas/Uuid"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Запрос принят"
+        "properties": {
+          "type": {
+            "description": "Тип нотификации",
+            "type": "string",
+            "examples": [
+              "UpdatedScoringNotification"
+            ]
+          },
+          "applicationId": {
+            "description": "Идентификатор заявки",
+            "$ref": "#/components/schemas/Uuid"
           }
         }
       }
     },
     "onAuthorizationLoanAgreement": {
-      "post": {
-        "tags": [
-          "События договора займа"
+      "group": "События договора займа",
+      "summary": "Событие авторизации договора займа",
+      "description": "Данное событие срабатывает при запуски бизнес процесса: `Авторизация договора займа`.",
+      "payload": {
+        "required": [
+          "applicationId",
+          "type",
+          "message",
+          "status"
         ],
-        "summary": "Событие авторизации договора займа",
-        "description": "Данное событие срабатывает при запуски бизнес процесса: `Авторизация договора займа`.",
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "required": ["applicationId", "type", "message", "status"],
-                "properties": {
-                  "applicationId": {
-                    "$ref": "#/components/schemas/ApplicationId"
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "Тип события",
-                    "examples": [
-                      "AuthorizationLoanAgreement"
-                    ]
-                  },
-                  "status": {
-                    "type": "string",
-                    "description": "Статус авторизации договора займа.\n\n Возможные значения: \n\n- `AUTHORIZED` - Договор авторизован\n\n- `AUTHORIZED_FAILED` - Ошибка авторизации\n\n- `AUTHORIZE_PENDING` - Ожидание авторизации\n\n- `AUTHORIZED_CANCELLED` - Авторизация отменена\n\n- `AUTHORIZED_REJECTED` - Авторизация отклонена",
-                    "enum": [
-                      "AUTHORIZED",
-                      "AUTHORIZED_FAILED",
-                      "AUTHORIZE_PENDING",
-                      "AUTHORIZED_CANCELLED",
-                      "AUTHORIZED_REJECTED"
-                    ]
-                  },
-                  "message": {
-                    "type": "string",
-                    "description": "Сообщение об состоянии",
-                    "examples": [
-                      "Договора займа успешно авторизирован"
-                    ]
-                  }
-                },
-                "type": "object"
-              }
-            }
+        "properties": {
+          "applicationId": {
+            "$ref": "#/components/schemas/ApplicationId"
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип события",
+            "examples": [
+              "AuthorizationLoanAgreement"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Статус авторизации договора займа.\n\n Возможные значения: \n\n- `AUTHORIZED` - Договор авторизован\n\n- `AUTHORIZED_FAILED` - Ошибка авторизации\n\n- `AUTHORIZE_PENDING` - Ожидание авторизации\n\n- `AUTHORIZED_CANCELLED` - Авторизация отменена\n\n- `AUTHORIZED_REJECTED` - Авторизация отклонена",
+            "enum": [
+              "AUTHORIZED",
+              "AUTHORIZED_FAILED",
+              "AUTHORIZE_PENDING",
+              "AUTHORIZED_CANCELLED",
+              "AUTHORIZED_REJECTED"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "Сообщение об состоянии",
+            "examples": [
+              "Договора займа успешно авторизирован"
+            ]
           }
-        }
+        },
+        "type": "object"
       }
     },
     "onAuthorizeLoanAgreementStarted": {
-      "post": {
-        "tags": [
-          "События договора займа"
+      "group": "События договора займа",
+      "summary": "Событие старта авторизации займа",
+      "description": "Данное событие срабатывает при запуски бизнес процесса: `Авторизация договора займа`.",
+      "payload": {
+        "required": [
+          "applicationId",
+          "type",
+          "coolingFrom",
+          "coolingTo"
         ],
-        "summary": "Событие старта авторизации займа",
-        "description": "Данное событие срабатывает при запуски бизнес процесса: `Авторизация договора займа`.",
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "required": ["applicationId", "type", "coolingFrom", "coolingTo"],
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "description": "Тип события",
-                    "examples": [
-                      "AuthorizeLoanAgreementStarted"
-                    ]
-                  },
-                  "applicationId": {
-                    "$ref": "#/components/schemas/ApplicationId"
-                  }
-                },
-                "type": "object"
-              }
-            }
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип события",
+            "examples": [
+              "AuthorizeLoanAgreementStarted"
+            ]
+          },
+          "applicationId": {
+            "$ref": "#/components/schemas/ApplicationId"
           }
-        }
+        },
+        "type": "object"
       }
     }
   },
@@ -1305,7 +1274,7 @@
             "type": "string",
             "description": "Ссылка на документ",
             "examples": [
-              "https://cash-bus.b2serv.local/documents/a9b1a9b8-f801-4146-9ddd-773bee493e63.pdf"
+              "https://example.com/documents/a9b1a9b8-f801-4146-9ddd-773bee493e63.pdf"
             ]
           }
         }

@@ -1,209 +1,147 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Loan Cash Api",
+    "title": "Документация абстрактного банка",
     "description": {
       "$ref": "./workflow.md"
     },
     "version": "0.0.1"
   },
-  "webhooks": {
+  "x-events": {
     "onUpdatedScoring": {
-      "post": {
-        "summary": "Нотификация изменения состояния скоринга",
-        "description": "Данная нотификация срабатывает при изменения состояния скоринга",
-        "tags": [
-          "События скоринга заявки"
+      "group": "События заявки",
+      "summary": "Нотификация изменения состояния скоринга",
+      "description": "Данная нотификация срабатывает при изменения состояния скоринга",
+      "payload": {
+        "type": "object",
+        "required": [
+          "applicationId",
+          "type"
         ],
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "applicationId",
-                  "type"
-                ],
-                "properties": {
-                  "type": {
-                    "description": "Тип нотификации",
-                    "type": "string",
-                    "examples": [
-                      "UpdatedScoringNotification"
-                    ]
-                  },
-                  "applicationId": {
-                    "description": "Идентификатор заявки",
-                    "$ref": "#/components/schemas/Uuid"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Запрос принят"
+        "properties": {
+          "type": {
+            "description": "Тип нотификации",
+            "type": "string",
+            "examples": [
+              "UpdatedScoringNotification"
+            ]
+          },
+          "applicationId": {
+            "description": "Идентификатор заявки",
+            "$ref": "#/components/schemas/Uuid"
           }
         }
       }
     },
     "onUpdatedDraftStatus": {
-      "post": {
-        "summary": "Нотификация изменения статуса печати договора займа",
-        "tags": [
-          "События договора займа"
+      "group": "События договора займа",
+      "summary": "Нотификация изменения статуса печати договора займа",
+      "description": "Данная нотификация срабатывает при изменении статуса печати договора займа",
+      "payload": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "status",
+          "description"
         ],
-        "description": "Данная нотификация срабатывает при изменении статуса печати договора займа",
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "id",
-                  "type",
-                  "status",
-                  "description"
-                ],
-                "properties": {
-                  "id": {
-                    "$ref": "#/components/schemas/Uuid",
-                    "description": "Идентификатор черновика договора займа"
-                  },
-                  "type": {
-                    "description": "Тип нотификации",
-                    "type": "string",
-                    "examples": [
-                      "DraftPrintStatusUpdatedNotification"
-                    ]
-                  },
-                  "status": {
-                    "$ref": "#/components/schemas/DraftPrintStatus"
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "Дополнительная информация",
-                    "maxLength": 300
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Запрос принят"
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid",
+            "description": "Идентификатор черновика договора займа"
+          },
+          "type": {
+            "description": "Тип нотификации",
+            "type": "string",
+            "examples": [
+              "DraftPrintStatusUpdatedNotification"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/DraftPrintStatus"
+          },
+          "description": {
+            "type": "string",
+            "description": "Дополнительная информация",
+            "maxLength": 300
           }
         }
       }
     },
     "onUpdatedLoanAgreementStatus": {
-      "post": {
-        "summary": "Нотификация изменения статуса договора",
-        "description": "Данная нотификация срабатывает при изменении статуса авторизации договора",
-        "tags": [
-          "События договора займа"
+      "group": "События договора займа",
+      "summary": "Нотификация изменения статуса договора",
+      "description": "Данная нотификация срабатывает при изменении статуса авторизации договора",
+      "payload": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "status",
+          "description"
         ],
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "id",
-                  "type",
-                  "status",
-                  "description"
-                ],
-                "properties": {
-                  "id": {
-                    "$ref": "#/components/schemas/Uuid",
-                    "description": "Идентификатор договора займ"
-                  },
-                  "type": {
-                    "description": "Тип нотификации",
-                    "type": "string",
-                    "examples": [
-                      "LoanAgreementStatusUpdatedNotification"
-                    ]
-                  },
-                  "status": {
-                    "$ref": "#/components/schemas/LoanAgreementStatus"
-                  },
-                  "description": {
-                    "type": "string",
-                    "maxLength": "300",
-                    "description": "Дополнительная информация"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Запрос принят"
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid",
+            "description": "Идентификатор договора займ"
+          },
+          "type": {
+            "description": "Тип нотификации",
+            "type": "string",
+            "examples": [
+              "LoanAgreementStatusUpdatedNotification"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/LoanAgreementStatus"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": "300",
+            "description": "Дополнительная информация"
           }
         }
       }
     },
     "onUpdatedFinancingStatus": {
-      "post": {
-        "summary": "Нотификация изменения статуса финансирования",
-        "description": "Данная нотификация срабатывает при изменении статуса финансирования",
-        "tags": [
-          "События финансирования"
+      "group": "События финансирования",
+      "summary": "Нотификация изменения статуса финансирования",
+      "description": "Данная нотификация срабатывает при изменении статуса финансирования",
+      "payload": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "status",
+          "description"
         ],
-        "requestBody": {
-          "required": true,
-          "description": "Body request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "id",
-                  "type",
-                  "status",
-                  "description"
-                ],
-                "properties": {
-                  "id": {
-                    "$ref": "#/components/schemas/Uuid",
-                    "description": "Идентификатор авторизированного договора"
-                  },
-                  "type": {
-                    "description": "Тип нотификации",
-                    "type": "string",
-                    "examples": [
-                      "FinancingStatusUpdatedNotification"
-                    ]
-                  },
-                  "status": {
-                    "$ref": "#/components/schemas/FinancingStatus"
-                  },
-                  "description": {
-                    "type": "string",
-                    "maxLength": "300",
-                    "description": "Дополнительная информация"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Запрос принят"
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Uuid",
+            "description": "Идентификатор авторизированного договора"
+          },
+          "type": {
+            "description": "Тип нотификации",
+            "type": "string",
+            "examples": [
+              "FinancingStatusUpdatedNotification"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/FinancingStatus"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Дополнительная информация"
           }
         }
+      },
+      "example": {
+        "id": "123e4567-e89b-42d3-a456-426614174000",
+        "type": "FinancingStatusUpdatedNotification",
+        "status": "SUCCESS",
+        "description": "Финансирование завершено"
       }
     }
   },
@@ -1544,7 +1482,7 @@
             "type": "string",
             "description": "Ссылка на документ",
             "examples": [
-              "https://cash-bus.b2serv.local/documents/a9b1a9b8-f801-4146-9ddd-773bee493e63.pdf"
+              "https://example.com/documents/a9b1a9b8-f801-4146-9ddd-773bee493e63.pdf"
             ]
           }
         }
@@ -2439,7 +2377,7 @@
           "beneficiaryBankName": {
             "type": "string",
             "description": "Название банка",
-            "examples": ["АО ВАНТА"]
+            "examples": ["АО «Пример»"]
           },
           "fullName": {
             "type": "string",

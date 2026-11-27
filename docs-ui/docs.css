@@ -1,0 +1,333 @@
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-cyrillic-ext.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-cyrillic.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    color-scheme: light dark;
+    --docs-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --docs-page-light: #f3f4f6;
+    --docs-page-dark: #151820;
+    --docs-surface-light: #fafafb;
+    --docs-surface-dark: #1d222d;
+    --docs-code-light: #edf0f5;
+    --docs-code-dark: #242b38;
+    --docs-text-light: #262a33;
+    --docs-text-dark: #dbe0e9;
+    --docs-border-light: #d7dde6;
+    --docs-border-dark: #414b60;
+    --docs-page: light-dark(var(--docs-page-light), var(--docs-page-dark));
+    --docs-surface: light-dark(var(--docs-surface-light), var(--docs-surface-dark));
+    --docs-code: light-dark(var(--docs-code-light), var(--docs-code-dark));
+    --docs-text: light-dark(var(--docs-text-light), var(--docs-text-dark));
+    --docs-muted: light-dark(#565e6c, #aab4c5);
+    --docs-link: light-dark(#254e9c, #a3bef9);
+    --docs-border: light-dark(var(--docs-border-light), var(--docs-border-dark));
+    --docs-control-border: light-dark(#737f91, #758299);
+    --docs-selection: light-dark(#dbe6ff, #34486a);
+}
+
+:root[data-docs-theme="light"] { color-scheme: light; }
+:root[data-docs-theme="dark"] { color-scheme: dark; }
+
+.docs-page {
+    margin: 0;
+    background: var(--docs-page);
+    color: var(--docs-text);
+    font: 1rem/1.6 var(--docs-font);
+}
+
+.docs-page ::selection {
+    color: var(--docs-text);
+    background: var(--docs-selection);
+}
+
+.docs-page :focus-visible {
+    outline: 2px solid var(--docs-link);
+    outline-offset: 2px;
+}
+
+.docs-content {
+    min-width: 0;
+    /* Redoc offsets its own section links. This margin serves the skip link. */
+    scroll-margin-top: var(--docs-header-height, 0px);
+}
+
+.docs-skip {
+    position: absolute;
+    z-index: 111;
+    inset: .5rem auto auto .5rem;
+    padding: .5rem;
+    background: var(--docs-surface);
+    color: var(--docs-link);
+}
+
+.docs-skip:not(:focus) {
+    clip-path: inset(50%);
+}
+
+.docs-header {
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    background: var(--docs-surface);
+    border-bottom: 1px solid var(--docs-border);
+}
+
+.docs-header__inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem clamp(1.25rem, 4vw, 4rem);
+    padding-block: .65rem;
+    padding-inline: 51px clamp(.75rem, 3vw, 2rem);
+}
+
+.docs-brand {
+    color: var(--docs-text);
+    font-weight: 700;
+    text-decoration: none;
+    flex: none;
+}
+
+
+.docs-brand svg { display: block; }
+.docs-brand .brand-wordmark { fill: var(--docs-text); }
+.docs-brand .cash-symbol { stroke: var(--docs-link); }
+.docs-brand .brand-divider { stroke: var(--docs-control-border); }
+
+.docs-viewers {
+    display: flex;
+    gap: .25rem;
+    font-size: .875rem;
+}
+
+.docs-viewers a,
+.docs-theme button {
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    color: var(--docs-text);
+    transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.docs-viewers a {
+    display: block;
+    padding: .45rem .65rem;
+    text-decoration: none;
+}
+
+.docs-viewers a[aria-current="page"] {
+    background: var(--docs-code);
+    border-color: var(--docs-border);
+    color: var(--docs-link);
+    font-weight: 600;
+}
+
+.docs-viewers a:hover,
+.docs-theme button:hover:not(:disabled) {
+    background: var(--docs-code);
+    color: var(--docs-link);
+}
+
+.docs-theme {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    margin-inline-start: auto;
+    font-size: .8125rem;
+}
+
+.docs-theme__switch {
+    position: relative;
+    display: grid;
+    align-items: center;
+    inline-size: 3.875rem;
+    block-size: 2.75rem;
+    flex: none;
+}
+
+.docs-theme__switch input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.docs-theme__track {
+    position: relative;
+    box-sizing: border-box;
+    block-size: 2.125rem;
+    border: 1px solid var(--docs-control-border);
+    border-radius: 999px;
+    background: light-dark(#303b50, #ccd6e7);
+    pointer-events: none;
+}
+
+.docs-theme__track::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: .25rem;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin-block: auto;
+    border-radius: 50%;
+    background: light-dark(#fafafb, #273142);
+    content: "";
+    transition: transform 280ms cubic-bezier(.25, 1.24, .45, 1);
+}
+
+:root[data-docs-theme="dark"] .docs-theme__track::before {
+    transform: translateX(1.75rem);
+}
+
+.docs-theme__switch input:focus-visible + .docs-theme__track {
+    outline: 2px solid var(--docs-link);
+    outline-offset: 2px;
+}
+
+.docs-theme__switch input:disabled {
+    cursor: default;
+}
+
+.docs-theme button {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: .375rem;
+    background: transparent;
+    color: var(--docs-muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.docs-theme button[aria-pressed="true"] {
+    border-color: var(--docs-border);
+    background: var(--docs-code);
+    color: var(--docs-link);
+}
+
+.docs-theme button:disabled {
+    cursor: default;
+}
+
+@media (forced-colors: active) {
+    .docs-theme__track {
+        forced-color-adjust: none;
+        border-color: ButtonText;
+        background: ButtonFace;
+    }
+    .docs-theme__track::before { background: ButtonText; }
+    .docs-theme button[aria-pressed="true"] { border-color: SelectedItem; }
+}
+
+@media (max-width: 36rem) {
+    .docs-header__inner {
+        justify-content: space-between;
+        padding-inline-start: 20px;
+    }
+    .docs-theme { margin-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .docs-viewers a,
+    .docs-theme button,
+    .docs-theme__track::before { transition: none; }
+}
+
+:root {
+    --docs-success: light-dark(#206048, #95d4b7);
+    --docs-error: light-dark(#9b3746, #f6a8b0);
+    --docs-warning: light-dark(#785315, #e5c281);
+    --docs-violet: light-dark(#664697, #c7aef4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .docs-header { view-transition-name: docs-header; }
+    ::view-transition-group(root) { animation: none; }
+    ::view-transition-old(root) { animation: none; opacity: 0; }
+    ::view-transition-new(root) { animation: none; opacity: 1; }
+    ::view-transition-group(docs-header) { animation: none; }
+    ::view-transition-old(docs-header),
+    ::view-transition-new(docs-header) { animation-duration: 150ms; }
+
+    :root[data-docs-theme-transition] .docs-header { view-transition-name: none; }
+    :root[data-docs-theme-transition]::view-transition { pointer-events: none; }
+
+    :root[data-docs-theme-transition]::view-transition-old(root),
+    :root[data-docs-theme-transition]::view-transition-new(root) {
+        opacity: 1;
+        mix-blend-mode: normal;
+    }
+
+    :root[data-docs-theme-transition]::view-transition-new(root) {
+        animation: docs-theme-fade-in 360ms ease-in-out both;
+    }
+
+    /* CSS transitions need different computed values, not just a different color scheme. */
+    :root[data-docs-theme-fallback][data-docs-theme="light"] {
+        --docs-page: var(--docs-page-light);
+        --docs-surface: var(--docs-surface-light);
+        --docs-code: var(--docs-code-light);
+        --docs-text: var(--docs-text-light);
+        --docs-border: var(--docs-border-light);
+    }
+
+    :root[data-docs-theme-fallback][data-docs-theme="dark"] {
+        --docs-page: var(--docs-page-dark);
+        --docs-surface: var(--docs-surface-dark);
+        --docs-code: var(--docs-code-dark);
+        --docs-text: var(--docs-text-dark);
+        --docs-border: var(--docs-border-dark);
+    }
+
+    :root[data-docs-theme-fallback] :is(.docs-page, .docs-header,
+        #redoc .api-content, #redoc .menu-content, #redoc .menu-content label, #redoc .redoc-wrap > :last-child) {
+        transition: background-color 280ms ease-in-out, color 280ms ease-in-out, border-color 280ms ease-in-out;
+    }
+}
+
+@keyframes docs-theme-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.docs-status {
+    margin: 1rem auto;
+    padding-inline: 1rem;
+    max-width: 72ch;
+}

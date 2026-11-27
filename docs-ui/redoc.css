@@ -1,0 +1,442 @@
+#redoc {
+    color: var(--docs-text);
+    overflow-wrap: anywhere;
+}
+
+#redoc p,
+#redoc .redoc-markdown :is(ul, ol) {
+    max-inline-size: 72ch;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+#redoc .redoc-markdown :is(p, li) code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#redoc .redoc-markdown :is(table, pre) {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+}
+
+#redoc .redoc-markdown table {
+    border-collapse: collapse;
+    font-size: .875rem;
+    line-height: 1.55;
+}
+
+#redoc .redoc-markdown table :is(th, td) {
+    padding: .5rem .7rem;
+    border: 1px solid var(--docs-border);
+    color: var(--docs-text);
+    background: var(--docs-surface);
+}
+
+#redoc .redoc-markdown table th {
+    background: var(--docs-code);
+    text-align: start;
+}
+
+#redoc .redoc-markdown a {
+    color: var(--docs-link);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+#redoc :is(.redoc-wrap, .redoc-markdown, h1, h2, h3, h4),
+#redoc .api-content section,
+#redoc .api-content button:not(:disabled, .sc-hzhJZQ) {
+    color: var(--docs-text);
+}
+
+#redoc .api-content {
+    min-width: 0;
+    background: var(--docs-surface);
+}
+
+#redoc .api-content h5 {
+    color: var(--docs-muted);
+    border-color: var(--docs-border);
+}
+
+#redoc .api-content h5 > span {
+    color: var(--docs-text);
+}
+
+/* Redoc 2.5.2 exposes the oneOf state through its generated classes. */
+#redoc .api-content .sc-fUnMCh {
+    color: var(--docs-muted);
+}
+
+#redoc .api-content .sc-hzhJZQ:is(.cgEdaO, .jjMgva) {
+    padding: .25rem .55rem;
+    border: 1px solid var(--docs-control-border);
+    border-radius: .375rem;
+    background: var(--docs-surface);
+    color: var(--docs-text);
+    font-family: var(--docs-font);
+}
+
+#redoc .api-content .sc-hzhJZQ.cgEdaO {
+    background: var(--docs-selection);
+    border-color: var(--docs-link);
+    color: var(--docs-link);
+}
+
+#redoc .api-content .sc-hzhJZQ:focus {
+    box-shadow: none;
+}
+
+#redoc .api-content div:has(> h5 + svg) > svg polygon {
+    fill: var(--docs-text);
+}
+
+#redoc .api-content div:has(> h5 + svg) + div {
+    background: transparent;
+}
+
+#redoc .menu-content {
+    background: var(--docs-page);
+    border-inline-end: 1px solid var(--docs-border);
+    top: var(--docs-header-height, 0px) !important; /* Redoc sets these two values inline on mount. */
+    height: calc(100dvh - var(--docs-header-height, 0px)) !important;
+}
+
+#redoc .menu-content .search-input {
+    border-color: var(--docs-control-border);
+    color: var(--docs-text);
+}
+
+#redoc .menu-content [data-role="search:results"] {
+    color: var(--docs-muted);
+}
+
+#redoc .menu-content [data-role="search:results"],
+#redoc .menu-content [data-role="search:result"]:hover {
+    background: var(--docs-code);
+    border-color: var(--docs-border);
+}
+
+#redoc .menu-content label:hover {
+    background: var(--docs-code);
+    color: var(--docs-link);
+}
+
+/* Keep the operation and guide surfaces continuous. Tint the sample box itself. */
+#redoc .redoc-wrap > :last-child,
+#redoc .api-content [data-section-id] > div > :last-child:has(> div > div > .react-tabs__tab-list, > div > button > .http-verb) {
+    color: var(--docs-text);
+    background: var(--docs-surface);
+}
+
+#redoc .api-content :is([role="tab"], .react-tabs__tab-panel, pre),
+#redoc .api-content button:has(> .http-verb) {
+    color: var(--docs-text);
+    background: var(--docs-code);
+    border-color: var(--docs-border);
+}
+
+#redoc .api-content .react-tabs__tab-panel--selected {
+    background: var(--docs-code);
+    border: 1px solid var(--docs-border);
+    border-radius: .625rem;
+}
+
+#redoc .api-content button:has(> .http-verb) {
+    border: 1px solid var(--docs-control-border);
+    border-radius: .5rem;
+}
+
+#redoc .api-content button:has(> .http-verb) > svg polygon {
+    fill: var(--docs-text);
+}
+
+#redoc .api-content button:has(> .http-verb) + [aria-hidden] {
+    background: var(--docs-surface);
+    border: 1px solid var(--docs-border);
+    border-radius: .5rem;
+}
+
+#redoc .api-content button:has(> .http-verb) + [aria-hidden] [role="button"] > div {
+    color: var(--docs-link);
+    background: var(--docs-code);
+    border-color: var(--docs-control-border);
+}
+
+#redoc .api-content button:has(> .http-verb) + [aria-hidden] [role="button"] > div > span {
+    color: var(--docs-muted);
+}
+
+/* Redoc overlays a transparent select on a label and an arrow. Show the
+   native select so the control and its options follow the active theme. */
+#redoc .react-tabs__tab-panel > div > div:first-child:has(> span + div) > span:first-child,
+#redoc .react-tabs__tab-panel div:has(> div > .dropdown-select) > span:first-child {
+    position: static;
+    display: block;
+    margin-block-end: .25rem;
+    color: var(--docs-muted);
+}
+
+#redoc .react-tabs__tab-panel > div > div:first-child > span + div:not(:has(> .dropdown-select)) {
+    padding: 0;
+    background: transparent;
+    color: var(--docs-text);
+}
+
+#redoc .api-content div:has(> .dropdown-select) {
+    min-width: 0;
+    max-width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#redoc .react-tabs__tab-panel div:has(> .dropdown-select) {
+    display: block;
+}
+
+#redoc .api-content .dropdown-select {
+    position: static;
+    min-height: 2.5rem;
+    height: auto;
+    box-sizing: border-box;
+    padding: .4rem .55rem;
+    border: 1px solid var(--docs-control-border);
+    border-radius: .5rem;
+    appearance: auto;
+    opacity: 1;
+    background: var(--docs-surface);
+    color: var(--docs-text);
+}
+
+#redoc .api-content div:has(> .dropdown-select) > :is(svg, label) {
+    display: none;
+}
+
+#redoc .api-content [role="tab"][aria-selected="true"] {
+    background: var(--docs-surface);
+    color: var(--docs-link);
+    border-color: var(--docs-control-border);
+}
+
+#redoc .api-content [role="tab"].tab-success { color: var(--docs-success); }
+#redoc .api-content [role="tab"].tab-error { color: var(--docs-error); }
+#redoc .api-content [role="tab"].tab-redirect { color: var(--docs-warning); }
+#redoc .api-content [role="tab"].tab-info { color: var(--docs-link); }
+
+#redoc .api-content :is(.redoc-json, .redoc-json .hoverable, .redoc-json .collapser),
+#redoc .api-content [data-section-id] > :last-child:has(.react-tabs__tab-list) :is(label, small) {
+    color: var(--docs-text);
+}
+
+#redoc .redoc-json {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#redoc .redoc-json .hoverable {
+    max-inline-size: 100%;
+}
+
+#redoc .redoc-json .hovered {
+    background: var(--docs-selection);
+}
+
+#redoc .redoc-json .collapsible {
+    margin-inline-start: clamp(1rem, 2vw, 1.625rem);
+}
+
+#redoc .token { color: var(--docs-text); text-shadow: none; }
+#redoc .token:is(.property, .property.string, .symbol, .constant) { color: var(--docs-link); }
+#redoc .token:is(.selector, .string, .char, .builtin, .inserted) { color: var(--docs-success); }
+#redoc .token.number { color: var(--docs-warning); }
+#redoc .token:is(.boolean, .null, .keyword, .atrule) { color: var(--docs-violet); }
+#redoc .token:is(.comment, .punctuation, .namespace) { color: var(--docs-muted); opacity: 1; }
+
+#redoc .api-content :is(.redoc-json, .react-tabs__tab-panel) a {
+    color: var(--docs-link);
+}
+
+#redoc .redoc-json .hoverable > a {
+    word-break: break-all;
+}
+
+#redoc .redoc-markdown :is(pre, :not(pre) > code) {
+    text-shadow: none;
+    background: var(--docs-code);
+}
+
+#redoc .api-content td div:has(> table) {
+    background: var(--docs-surface);
+}
+
+#redoc .menu-content label,
+#redoc .menu-content [role="menuitem"],
+#redoc .menu-content .scrollbar-container > div:last-child {
+    background: var(--docs-page);
+    color: var(--docs-muted);
+}
+
+#redoc .menu-content div:has(> a[href="https://redocly.com/redoc/"]) {
+    display: none;
+}
+
+#redoc .menu-content label:hover,
+#redoc .menu-content label[aria-current],
+#redoc .menu-content label.active {
+    background: var(--docs-code);
+    color: var(--docs-link);
+}
+
+#redoc .menu-content label.-depth0 {
+    opacity: 1;
+    color: var(--docs-muted);
+}
+
+#redoc .redoc-wrap > .menu-content + div:not(.api-content) {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    right: .75rem;
+    bottom: 1.25rem;
+    padding: .5rem;
+    border: 1px solid var(--docs-control-border);
+    box-shadow: none;
+}
+
+#redoc .menu-content .search-input::placeholder { color: var(--docs-muted); }
+
+#redoc .api-info a {
+    color: var(--docs-link);
+    border-color: var(--docs-control-border);
+}
+
+#redoc :is(.redoc-json, code, pre, input) {
+    font-family: var(--docs-font);
+}
+ {
+    outline: 2px solid var(--docs-link);
+    outline-offset: 2px;
+}
+
+#redoc .menu-content .search-input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--docs-link);
+    box-shadow: 0 1px 0 var(--docs-link);
+}
+
+/* Use the empty right column for standalone guides with wide diagrams. */
+#redoc .api-content [data-section-id] > :last-child:has(> .redoc-markdown > .mermaid-diagram) {
+    width: 100%;
+    max-width: none;
+}
+
+#redoc .mermaid-diagram__canvas svg {
+    min-width: max(40rem, attr(data-preview-width px, 0px));
+}
+
+.mermaid-diagram {
+    margin: 1rem 0 1.5rem;
+}
+
+.mermaid-diagram__toolbar,
+.mermaid-modal__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem;
+}
+
+.mermaid-diagram__toolbar {
+    margin-block-end: .5rem;
+}
+
+.mermaid-btn {
+    padding: .3rem .55rem;
+    border: 1px solid var(--docs-control-border);
+    border-radius: .375rem;
+    background: var(--docs-surface);
+    color: var(--docs-text);
+    font: .8125rem/1.4 var(--docs-font);
+    cursor: pointer;
+}
+
+.mermaid-btn:hover {
+    background: var(--docs-code);
+    color: var(--docs-link);
+}
+
+.mermaid-btn:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.mermaid-diagram__canvas {
+    overflow-x: auto;
+    scrollbar-color: var(--docs-control-border) var(--docs-code);
+    background: var(--docs-surface);
+    cursor: zoom-in;
+}
+
+.mermaid-diagram__canvas svg {
+    display: block;
+    width: 100%;
+    max-width: none !important;
+    height: auto;
+}
+
+.mermaid-modal {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--docs-surface);
+    color: var(--docs-text);
+}
+
+.mermaid-modal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.mermaid-modal__header {
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--docs-border);
+    background: var(--docs-page);
+}
+
+.mermaid-modal__title {
+    flex: 1;
+    min-width: 8rem;
+    overflow: hidden;
+    font: 600 .875rem/1.5 var(--docs-font);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mermaid-modal__stage {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    touch-action: none;
+}
+
+.mermaid-modal__stage svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+.mermaid-modal__stage svg:active {
+    cursor: grabbing;
+}

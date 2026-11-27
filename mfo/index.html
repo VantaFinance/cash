@@ -1,37 +1,57 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru" data-docs-viewer="redocly">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name=”robots” content=”none”/>
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700" rel="stylesheet">
-    <title>Loan Cash MFO Api</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-        }
-    </style>
+    <meta name="robots" content="none">
+    <title>Документация абстрактной МФО</title>
+    <link rel="stylesheet" href="../docs-ui/docs.css">
+    <link rel="stylesheet" href="../docs-ui/redoc.css?v=8">
+    <script src="../docs-ui/theme.js"></script>
+    <script src="https://unpkg.com/redoc@2.5.2/bundles/redoc.standalone.js" defer></script>
+    <script src="../docs-ui/scroll-regions.js?v=2" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js" defer></script>
+    <script type="module" src="../docs-ui/portal.mjs?v=9"></script>
 </head>
-<body>
-
-
-<div id="redoc"></div>
-
-<script src="https://unpkg.com/redoc@2.5.2/bundles/redoc.standalone.js"></script>
-<script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({ startOnLoad: true, theme: 'forest', fontSize: '13px' , sequence: {}});
-
-    Redoc.init("./mfo.json", {}, document.getElementById("redoc"), async () => {
-        let id = 0;
-        const mermaidNodes = document.getElementById("redoc").querySelectorAll("pre > code.language-mermaid");
-        for (const mermaidNode of mermaidNodes) {
-            const { svg } = await mermaid.render(`mermaid-${id++}`, mermaidNode.textContent);
-            mermaidNode.parentNode.outerHTML = svg;
-        }
-    });
-</script>
-
+<body class="docs-page">
+    <a class="docs-skip" href="#docs-content">К документации</a>
+    <header id="docs-header" class="docs-header">
+        <div class="docs-header__inner">
+            <a class="docs-brand" href="#" aria-label="Документация API — к началу страницы">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 28" width="142" height="28" aria-hidden="true" focusable="false">
+                  <g class="brand-wordmark" transform="translate(0 7)">
+                    <path d="M7.19695 5.74472H4.92907L6.53583 4.0208L5.75756 3.17976L4.15498 4.8995V2.47681H3.05033V4.89531L1.44776 3.17976L0.665299 4.0208L2.27624 5.74472H0V6.92887H2.25951L0.665299 8.63605L1.44776 9.47291L3.05033 7.75736V10.1884H4.15498V7.75736L5.75756 9.47291L6.53583 8.63605L4.94581 6.92887H7.19695V5.74472Z"/>
+                    <path d="M15.9505 0.513672H26.7501C29.8715 0.513672 30.9971 1.44676 30.9971 3.5933C30.9971 5.27537 30.2272 6.23357 28.2815 6.47207C30.2105 6.63526 31.4574 7.25872 31.4574 9.44709C31.4574 11.4932 30.587 12.7861 26.8965 12.7861H15.9505V0.513672ZM24.2395 5.51388C25.6412 5.51388 26.2103 4.82766 26.2103 3.89456C26.2103 2.96147 25.5617 2.4761 24.1474 2.4761H20.3439V5.51388H24.2437H24.2395ZM24.6077 10.6773C26.0346 10.6773 26.6957 10.171 26.6957 9.09143C26.6957 8.10394 26.0471 7.50141 24.6998 7.50141H20.3565V10.6731H24.6077V10.6773Z"/>
+                    <path d="M33.0724 9.46901C33.0724 6.52328 35.0724 5.83706 38.604 5.56508L44.3448 5.16758V4.89978C44.3448 3.15494 43.2527 2.40177 41.2108 2.40177C39.1688 2.40177 37.9345 3.17168 37.65 4.64454H33.5075C34.1184 1.88292 36.4198 0 41.2777 0C46.1357 0 48.7425 1.74903 48.7425 5.85798V8.62378C48.7425 10.6615 48.7843 11.6239 48.9684 12.7704H44.5791C44.4619 12.0758 44.4201 11.2013 44.4201 10.3352C43.5163 11.7118 41.2233 13.239 38.0726 13.239C34.608 13.239 33.0807 11.9377 33.0807 9.47319L33.0724 9.46901ZM40.1354 10.9544C42.7297 10.9544 44.3992 9.31 44.3992 7.45219V7.02121L40.2526 7.36432C38.2148 7.52332 37.4491 8.07564 37.4491 9.27653C37.4491 10.2766 38.0851 10.9544 40.1354 10.9544Z"/>
+                    <path d="M83.1082 9.46901C83.1082 6.52328 85.1082 5.83706 88.6398 5.56508L94.3806 5.16758V4.89978C94.3806 3.15494 93.2885 2.40177 91.2424 2.40177C89.1963 2.40177 87.9661 3.17168 87.6816 4.64454H83.5391C84.15 1.88292 86.4514 0 91.3093 0C96.1673 0 98.7741 1.74903 98.7741 5.85798V8.62378C98.7741 10.6615 98.8159 11.6239 99 12.7704H94.6107C94.4936 12.0758 94.4517 11.2013 94.4517 10.3352C93.5479 11.7118 91.2549 13.239 88.1042 13.239C84.6354 13.239 83.1123 11.9377 83.1123 9.47319L83.1082 9.46901ZM90.167 10.9544C92.7613 10.9544 94.4308 9.31 94.4308 7.45219V7.02121L90.2842 7.36432C88.2464 7.52332 87.4807 8.07564 87.4807 9.27653C87.4807 10.2766 88.1167 10.9544 90.167 10.9544Z"/>
+                    <path d="M55.7469 5.09963H61.9731V0.513672H66.3666V12.7861H61.9731V7.45538H55.7469V12.7861H51.3534V0.513672H55.7469V5.09963Z"/>
+                    <path d="M67.9566 0.513672H82.6644V2.9531H77.2541V12.7861H73.1995V2.9531H67.9566V0.513672Z"/>
+                  </g>
+                  <path class="brand-divider" d="M108.5 6v16"/>
+                  <g class="cash-symbol" transform="translate(117 2)" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="1.5" y="2.5" width="21" height="13.5" rx="2"/>
+                      <circle cx="12" cy="9.25" r="2.5"/>
+                      <path d="M4 19.1h16M6.5 22h11"/>
+                  </g>
+                </svg>
+            </a>
+            <nav class="docs-viewers" aria-label="Просмотр документации">
+                <a href="../">Банк</a>
+                <a href="../mfo/" aria-current="page">МФО</a>
+            </nav>
+            <div class="docs-theme" role="group" aria-label="Тема оформления">
+                <label class="docs-theme__switch">
+                    <input id="docs-theme-switch" type="checkbox" role="switch" aria-label="Тёмная тема" disabled>
+                    <span class="docs-theme__track" aria-hidden="true"></span>
+                </label>
+                <button id="docs-theme-auto" type="button" aria-label="Авто — тема системы" aria-pressed="true" disabled>Авто</button>
+            </div>
+        </div>
+    </header>
+    <main id="docs-content" class="docs-content" tabindex="-1">
+        <div id="redoc" data-spec-url="./mfo.json"></div>
+        <p id="docs-status" class="docs-status" role="status">Загрузка документации…</p>
+        <noscript><p class="docs-status">Для просмотра документации нужен JavaScript. <a href="./mfo.json">Скачать OpenAPI JSON</a></p></noscript>
+    </main>
 </body>
 </html>
