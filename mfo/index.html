@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="none">
     <title>Документация абстрактной МФО</title>
-    <link rel="stylesheet" href="../docs-ui/docs.css">
+    <link rel="stylesheet" href="../docs-ui/docs.css?v=3">
     <link rel="stylesheet" href="../docs-ui/redoc.css?v=8">
     <script src="../docs-ui/theme.js"></script>
     <script src="https://unpkg.com/redoc@2.5.2/bundles/redoc.standalone.js" defer></script>
     <script src="../docs-ui/scroll-regions.js?v=2" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js" defer></script>
-    <script type="module" src="../docs-ui/portal.mjs?v=9"></script>
+    <script type="module" src="../docs-ui/portal.mjs?v=10"></script>
 </head>
 <body class="docs-page">
     <a class="docs-skip" href="#docs-content">К документации</a>
@@ -39,12 +39,18 @@
                 <a href="../">Банк</a>
                 <a href="../mfo/" aria-current="page">МФО</a>
             </nav>
-            <div class="docs-theme" role="group" aria-label="Тема оформления">
-                <label class="docs-theme__switch">
-                    <input id="docs-theme-switch" type="checkbox" role="switch" aria-label="Тёмная тема" disabled>
-                    <span class="docs-theme__track" aria-hidden="true"></span>
-                </label>
-                <button id="docs-theme-auto" type="button" aria-label="Авто — тема системы" aria-pressed="true" disabled>Авто</button>
+            <div class="docs-header__actions">
+                <div class="docs-theme" role="group" aria-label="Тема оформления">
+                    <button id="docs-theme-auto" type="button" aria-label="Авто — тема системы" aria-pressed="true" disabled>Авто</button>
+                    <label class="docs-theme__switch">
+                        <input id="docs-theme-switch" type="checkbox" role="switch" aria-label="Тёмная тема" disabled>
+                        <span class="docs-theme__track" aria-hidden="true"></span>
+                    </label>
+                </div>
+                <div class="docs-pdf">
+                    <button id="docs-pdf-button" type="button" data-filename="cash-mfo-api.pdf" hidden>Скачать PDF</button>
+                    <span id="docs-pdf-status" class="docs-pdf__status" role="status"></span>
+                </div>
             </div>
         </div>
     </header>

@@ -29,6 +29,57 @@ const status = document.getElementById('docs-status');
 const specUrl = new URL(redocEl.dataset.specUrl, window.location.href);
 const fontFamily = getComputedStyle(document.documentElement).getPropertyValue('--docs-font').trim();
 
+const pdfButton = document.getElementById('docs-pdf-button');
+const pdfStatus = document.getElementById('docs-pdf-status');
+const pdfDebugEnabled = new URLSearchParams(window.location.search).get('docsDebug') === 'pdf';
+const pdfDebug = pdfDebugEnabled
+    ? (message, data) => console.debug('[docs-pdf]', message, data)
+    : () => {};
+
+pdfButton.hidden = false;
+pdfButton.addEventListener('click', async () => {
+    if (pdfButton.disabled) return;
+    pdfButton.disabled = true;
+    pdfStatus.textContent = 'Готовим PDF…';
+    pdfDebug('Начинаем экспорт', { source: specUrl.pathname });
+
+    try {
+        const { createDocumentationPdf } = await import('./pdf-export.mjs');
+        const blob = await createDocumentationPdf(specUrl, { debug: pdfDebug });
+        const url = URL.createObjectURL(blob);
+        try {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = pdfButton.dataset.filename;
+            document.body.append(link);
+            try {
+                link.click();
+            } finally {
+                link.remove();
+            }
+        } finally {
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }
+        pdfStatus.textContent = '';
+    } catch (error) {
+        const details = { source: specUrl.pathname, stage: error.stage ?? 'download' };
+        if (['openapi', 'markdown', 'content'].includes(error.stage)) {
+            console.warn('[docs-pdf] Материалы недоступны', {
+                ...details, material: error.url ? new URL(error.url).pathname : error.location,
+            });
+            pdfStatus.textContent = 'Материалы недоступны. Попробуйте скачать PDF ещё раз.';
+        } else {
+            console.error('[docs-pdf] Ошибка экспорта', {
+                ...details, diagram: error.diagram, diagramType: error.diagramType,
+            });
+            pdfStatus.textContent = 'Не удалось подготовить PDF. Попробуйте ещё раз.';
+        }
+        pdfDebug('Экспорт завершился ошибкой', { ...details, cause: error.cause?.name ?? error.name });
+    } finally {
+        pdfButton.disabled = false;
+    }
+});
+
 const options = {
     downloadDefinitionUrl: specUrl.href,
     scrollYOffset: () => docsHeader.getBoundingClientRect().height,

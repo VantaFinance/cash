@@ -1,5 +1,5 @@
 window.docsMermaid = (() => {
-    const fontFamily = '"JetBrains Mono", ui-monospace, Consolas, monospace';
+    const portalFont = '"JetBrains Mono", ui-monospace, Consolas, monospace';
     const palettes = {
         light: { surface: '#fafafb', panel: '#e8effb', text: '#262a33', line: '#536987', note: '#f4ebd8',
             highlights: { error: '245,221,221', success: '220,239,227', info: '220,232,246', group: '233,224,244' },
@@ -15,6 +15,7 @@ window.docsMermaid = (() => {
         ['166,83,266', 'group'],
     ]);
     let library;
+    let libraryAttempt = 0;
     let fonts;
     let queue = Promise.resolve();
 
@@ -27,17 +28,29 @@ window.docsMermaid = (() => {
         return fonts;
     }
 
-    function render(id, source) {
-        const theme = document.documentElement.dataset.docsTheme ?? 'light';
+    function loadLibrary() {
+        if (!library) {
+            const url = new URL('https://cdn.jsdelivr.net/npm/mermaid@12.1.0/dist/mermaid.esm.min.mjs');
+            if (libraryAttempt) url.searchParams.set('retry', libraryAttempt);
+            library = import(url.href).then(({ default: mermaid }) => mermaid).catch(error => {
+                libraryAttempt++;
+                library = undefined;
+                throw error;
+            });
+        }
+        return library;
+    }
+
+    function render(id, source, { theme = document.documentElement.dataset.docsTheme ?? 'light', forPdf = false } = {}) {
         const { surface, panel, text, line, note, highlights } = palettes[theme];
+        const fontFamily = forPdf ? '"Docs PDF Mono", ' + portalFont : portalFont;
         const job = queue.then(async () => {
-            library ??= import('https://cdn.jsdelivr.net/npm/mermaid@12.1.0/dist/mermaid.esm.min.mjs')
-                .then(({ default: mermaid }) => mermaid);
-            const [mermaid] = await Promise.all([library, waitForFont()]);
+            const [mermaid] = await Promise.all([loadLibrary(), waitForFont()]);
 
             // initialize() changes Mermaid's global config. Keep it and its render in one queue.
             mermaid.initialize({
                 startOnLoad: false,
+                ...(forPdf ? { htmlLabels: false, look: 'classic' } : {}),
                 securityLevel: 'strict',
                 theme: 'base',
                 secure: ['secure', 'securityLevel', 'startOnLoad', 'theme', 'themeVariables', 'themeCSS'],

@@ -114,6 +114,14 @@
     padding-inline: 51px clamp(.75rem, 3vw, 2rem);
 }
 
+.docs-header__actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .625rem;
+    margin-inline-start: auto;
+}
+
 .docs-brand {
     color: var(--docs-text);
     font-weight: 700;
@@ -165,7 +173,6 @@
     display: flex;
     align-items: center;
     gap: .375rem;
-    margin-inline-start: auto;
     font-size: .8125rem;
 }
 
@@ -244,6 +251,41 @@
     cursor: default;
 }
 
+.docs-pdf {
+    position: relative;
+    font-size: .8125rem;
+}
+
+.docs-pdf button {
+    min-block-size: 2.75rem;
+    padding-inline: .75rem;
+    border: 1px solid var(--docs-control-border);
+    border-radius: .5rem;
+    background: var(--docs-code);
+    color: var(--docs-link);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.docs-pdf button:hover:not(:disabled) { border-color: currentColor; }
+.docs-pdf button:disabled { color: var(--docs-muted); cursor: wait; }
+.docs-pdf button:focus-visible { outline: 2px solid var(--docs-link); outline-offset: 2px; }
+
+.docs-pdf__status:not(:empty) {
+    position: absolute;
+    inset-block-start: calc(100% + .375rem);
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    inline-size: min(16rem, calc(100vw - 2.5rem));
+    border: 1px solid var(--docs-border);
+    border-radius: .5rem;
+    padding: .5rem .625rem;
+    background: var(--docs-surface);
+    color: var(--docs-text);
+    overflow-wrap: anywhere;
+}
+
 @media (forced-colors: active) {
     .docs-theme__track {
         forced-color-adjust: none;
@@ -259,7 +301,6 @@
         justify-content: space-between;
         padding-inline-start: 20px;
     }
-    .docs-theme { margin-inline-start: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
