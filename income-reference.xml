@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Синтетический пример для проверки интеграции -->
+<IncomeReference><TaxYear>2025</TaxYear><Income currency="RUB">720000.00</Income><TaxWithheld currency="RUB">93600.00</TaxWithheld></IncomeReference>

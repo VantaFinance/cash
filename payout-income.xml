@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Синтетический пример для проверки интеграции -->
+<PayoutIncome><ReportingYear>2025</ReportingYear><Payouts currency="RUB">720000.00</Payouts><InsuranceContributions currency="RUB">216000.00</InsuranceContributions></PayoutIncome>

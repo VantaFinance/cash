@@ -1256,26 +1256,146 @@
         },
         "type": "object"
       },
-      "Scan": {
+      "ApplicationDocumentAttachment": {
+        "type": "object",
+        "description": "Типы документов:\n\n- `CPPD` — согласие на обработку персональных данных (СОПД)\n- `INCOME_REFERENCE` — справка 2-НДФЛ\n- `PAYOUT_INCOME` — сведения о доходах физического лица и о выплатах страховых взносов, произведённых в пользу физического лица\n- `ILS_PFR` — сведения о состоянии индивидуального страхового счёта застрахованного лица",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ApplicationDocumentAttachmentCPPD"
+          },
+          {
+            "$ref": "#/components/schemas/ApplicationDocumentAttachmentILS_PFR"
+          },
+          {
+            "$ref": "#/components/schemas/ApplicationDocumentAttachmentINCOME_REFERENCE"
+          },
+          {
+            "$ref": "#/components/schemas/ApplicationDocumentAttachmentPAYOUT_INCOME"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "CPPD": "#/components/schemas/ApplicationDocumentAttachmentCPPD",
+            "ILS_PFR": "#/components/schemas/ApplicationDocumentAttachmentILS_PFR",
+            "INCOME_REFERENCE": "#/components/schemas/ApplicationDocumentAttachmentINCOME_REFERENCE",
+            "PAYOUT_INCOME": "#/components/schemas/ApplicationDocumentAttachmentPAYOUT_INCOME"
+          }
+        }
+      },
+      "ApplicationDocumentAttachmentCPPD": {
         "type": "object",
         "required": [
           "type",
-          "url"
+          "url",
+          "mimeType",
+          "signatureUrl"
         ],
         "properties": {
           "type": {
             "type": "string",
-            "description": "Типы сканов. \n\n Возможные значения: \n\n- `CPPD` - Согласие обработку персональных данных",
-            "enum": [
-              "CPPD"
-            ]
+            "const": "CPPD"
           },
           "url": {
             "type": "string",
-            "description": "Ссылка на документ",
-            "examples": [
-              "https://example.com/documents/a9b1a9b8-f801-4146-9ddd-773bee493e63.pdf"
-            ]
+            "format": "uri",
+            "description": "HTTP(S) URL документа на разрешённом источнике"
+          },
+          "mimeType": {
+            "type": "string",
+            "example": "application/pdf"
+          },
+          "signatureUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL на разрешённом источнике. Если подпись встроена в документ, укажите тот же URL, что и в поле url. Для отсоединённой подписи укажите URL отдельного файла подписи."
+          }
+        }
+      },
+      "ApplicationDocumentAttachmentILS_PFR": {
+        "type": "object",
+        "required": [
+          "type",
+          "url",
+          "mimeType",
+          "signatureUrl"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "ILS_PFR"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL документа на разрешённом источнике"
+          },
+          "mimeType": {
+            "type": "string",
+            "example": "application/xml"
+          },
+          "signatureUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL на разрешённом источнике. Если подпись встроена в документ, укажите тот же URL, что и в поле url. Для отсоединённой подписи укажите URL отдельного файла подписи."
+          }
+        }
+      },
+      "ApplicationDocumentAttachmentINCOME_REFERENCE": {
+        "type": "object",
+        "required": [
+          "type",
+          "url",
+          "mimeType",
+          "signatureUrl"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "INCOME_REFERENCE"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL документа на разрешённом источнике"
+          },
+          "mimeType": {
+            "type": "string",
+            "example": "application/xml"
+          },
+          "signatureUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL на разрешённом источнике. Если подпись встроена в документ, укажите тот же URL, что и в поле url. Для отсоединённой подписи укажите URL отдельного файла подписи."
+          }
+        }
+      },
+      "ApplicationDocumentAttachmentPAYOUT_INCOME": {
+        "type": "object",
+        "required": [
+          "type",
+          "url",
+          "mimeType",
+          "signatureUrl"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "PAYOUT_INCOME"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL документа на разрешённом источнике"
+          },
+          "mimeType": {
+            "type": "string",
+            "example": "application/xml"
+          },
+          "signatureUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTP(S) URL на разрешённом источнике. Если подпись встроена в документ, укажите тот же URL, что и в поле url. Для отсоединённой подписи укажите URL отдельного файла подписи."
           }
         }
       },
@@ -1321,16 +1441,42 @@
               "surveys",
               "antifraudProviders",
               "joinType",
-              "scans",
               "email"
             ],
             "properties": {
-              "scans": {
+              "attachments": {
                 "type": "array",
-                "description": "Сканы документов",
-                "minItems": 1,
+                "default": [],
+                "examples": [
+                  [
+                    {
+                      "type": "CPPD",
+                      "url": "https://vantafinance.github.io/cash/cppd.pdf",
+                      "mimeType": "application/pdf",
+                      "signatureUrl": "https://vantafinance.github.io/cash/cppd.pdf"
+                    },
+                    {
+                      "type": "ILS_PFR",
+                      "url": "https://vantafinance.github.io/cash/ils-pfr.xml",
+                      "mimeType": "application/xml",
+                      "signatureUrl": "https://vantafinance.github.io/cash/ils-pfr.xml"
+                    },
+                    {
+                      "type": "INCOME_REFERENCE",
+                      "url": "https://vantafinance.github.io/cash/income-reference.xml",
+                      "mimeType": "application/xml",
+                      "signatureUrl": "https://vantafinance.github.io/cash/income-reference.xml.p7s"
+                    },
+                    {
+                      "type": "PAYOUT_INCOME",
+                      "url": "https://vantafinance.github.io/cash/payout-income.xml",
+                      "mimeType": "application/xml",
+                      "signatureUrl": "https://vantafinance.github.io/cash/payout-income.xml.p7s"
+                    }
+                  ]
+                ],
                 "items": {
-                  "$ref": "#/components/schemas/Scan"
+                  "$ref": "#/components/schemas/ApplicationDocumentAttachment"
                 }
               },
               "joinType": {
@@ -1338,10 +1484,11 @@
                   "CPG",
                   "ALFA",
                   "SBER",
-                  "SES"
+                  "SES",
+                  "EBS"
                 ],
                 "type": "string",
-                "description": "Тип идентификации:\n\n- `CPG` - Идентификация через ЕСИА\n- `ALFA` -  Идентификация через AlfaId\n- `SBER` -  Идентификация через SberId\n- `SES` -  Идентификация через простую электронную подпись"
+                "description": "Тип идентификации:\n\n- `CPG` - Идентификация через ЕСИА\n- `ALFA` -  Идентификация через AlfaId\n- `SBER` -  Идентификация через SberId\n- `SES` -  Идентификация через простую электронную подпись\n- `EBS` - Единая биометрическая система"
               },
               "email": {
                 "type": "string",
