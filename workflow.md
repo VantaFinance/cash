@@ -112,11 +112,24 @@ box Bank
     participant Bank
 end
 
+participant AttachmentSource as Источник файлов
+
 
 
 Integration->>+ Bank : Создает заявку /api/v1/application
 alt Если заявка соотвествует доменным правилам
     Bank->>Integration: Возвращаем Идентификатор заявки
+    opt В client.attachments есть вложения
+        Note over Bank,AttachmentSource: Ссылки действуют 24 часа с момента первой выдачи партнёру.<br/>Повторное скачивание не продлевает срок.
+        loop Для каждого вложения
+            Bank->>AttachmentSource: GET по url
+            AttachmentSource-->>Bank: Документ
+            opt Подпись хранится отдельно
+                Bank->>AttachmentSource: GET по signatureUrl
+                AttachmentSource-->>Bank: Файл подписи
+            end
+        end
+    end
 else Если с заявкой что-то не так
     rect rgb(210, 46,46)
         Bank->>-Integration: Возвращаем ошибку

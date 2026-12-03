@@ -1,3 +1,163 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Синтетический пример для проверки интеграции -->
-<InsuranceAccount><StatementYear>2025</StatementYear><InsurancePeriodMonths>12</InsurancePeriodMonths><Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"></CanonicalizationMethod><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"></SignatureMethod><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"></Transform><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"></Transform></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"></DigestMethod><DigestValue>zK5JLjzNaGJLBp3ALqTOveQxn6RINzIUTrBpUegarYY=</DigestValue></Reference></SignedInfo><SignatureValue>dvNpL0B2NNu1FLJWdK0cvLXwSmku+EzFJ8TMglgkUwHf+1nyhFEivrzkhvAADQFvgRX0rLJYGC97BcFYt8IU3DvuLRnubwvVy7Gi5PXcu9qAKwN85soDWszNuCEeQjvlXBO1tmqbCeEK+7PH89hm6e//umeMGcmJb1AiNfal34ZyQwBiQ2gtLn0WSkdyn4C5whLdIwSdSvB85tyUwPGbb6EJUCnzhgHjEPDP+B14mfWCwKzPIEBGZah098+XBP3qz8F/7iPjxDaH6AR8Jr9qzPs2Ix3dtPxtW7aZr/QQonPFfJbetbhoKFYgeHd7rvTt6GOEUMv750/Gl1ezTT48AQ==</SignatureValue><KeyInfo><X509Data><X509Certificate>MIIDOzCCAiOgAwIBAgIURm8nY2cTfVTPj30OcpKrWb4AKGwwDQYJKoZIhvcNAQELBQAwLTErMCkGA1UEAwwiQ2FzaCBBUEkgZG9jdW1lbnRhdGlvbiB0ZXN0IHNpZ25lcjAeFw0yNjEyMDMxNTE1MjhaFw0zNjExMzAxNTE1MjhaMC0xKzApBgNVBAMMIkNhc2ggQVBJIGRvY3VtZW50YXRpb24gdGVzdCBzaWduZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCNTq3jMsh92YWN4kk7GH+0TXnI3/+Kbu5sFCHMfJhX9ud6iYnLS/ZqcWz5WF6vx/70DdKUYmE9lQNIC3NPSzMW9FIOp6sdsuNuOGSP4bRhHnodD7UFjyp6mFFo3QRZpai7z6AUtEKTsEJ0zzSA4ZR27wv+jFkkS7JYuaKjh1qiAQhlBjfA4pGUrTOf0D73hMm/BnmPz4ybJ2ezzVZ8DmxYoV5uzHEu1gawZl709CqINo8IL3vmvTs7ZyNgwLQBW9ef8eWEa+pTaSZkOWuj8e7F+ZoJ6QkvE2SCOAPZm7smdvR/ySlGuKGMbX18/78dOkPf1Xs5oFouXuzyOksY6qUnAgMBAAGjUzBRMB0GA1UdDgQWBBSl39+WFJd12efMaEcZrWSgJOwO7TAfBgNVHSMEGDAWgBSl39+WFJd12efMaEcZrWSgJOwO7TAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQCC8YKuiKMA21XEi8A8Rqn2TGWfem5ZcZq25E2GYtzTX9ZRAeaVVOuRM/8w8eZ9J3jLRR7sfcV5F71iwLqAoj78Ct1WShK3Lino7Fvv4iIRlVhVzq2rGnytBOt7O+YASBJ0J8mFFJ7sOVeYiKMKtnFFPTwNvYMgVlHtL1hswiH4uKRFR6UsM1iKXSxCK3Db4JMPg7b/3ljbctICOMA1/YwOhMMfDzewir1rZfY7W4uZc4k6Np7hMeAE4DeZvNPinnuCfi8SydqT2xHQgff7tbi+nvxgkgBylOKrjNr61xQ2nSbKppHeZMdFnd3IDGVXjYlbhbaWsBFdB6V4aKGkSDBs</X509Certificate></X509Data></KeyInfo></Signature></InsuranceAccount>
+<?xml version="1.0" encoding="utf-8" standalone="no"?><ЭДСФР xmlns="http://пф.рф/СЗИ-ИЛС/2023-01-10" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ТПУ="http://пф.рф/ПУ/типы/2023-01-10" xmlns:УТ6="http://пф.рф/УТ/2023-01-10">
+  <СЗИ-ИЛС>
+    <Запрос>
+      <УТ6:Дата>2024-01-01</УТ6:Дата>
+      <УТ6:Номер>1</УТ6:Номер>
+    </Запрос>
+    <ИсхдНомер>TEST-0001</ИсхдНомер>
+    <СведенияНаДату>2024-01-01</СведенияНаДату>
+    <ЗЛ>
+      <УТ6:ФИО>
+        <УТ6:Фамилия>Примеров</УТ6:Фамилия>
+        <УТ6:Имя>Иван</УТ6:Имя>
+        <УТ6:Отчество>Тестович</УТ6:Отчество>
+      </УТ6:ФИО>
+      <УТ6:ДатаРождения>1990-01-01</УТ6:ДатаРождения>
+      <УТ6:СНИЛС>000-000-000 00</УТ6:СНИЛС>
+    </ЗЛ>
+    <ВариантПО>1</ВариантПО>
+    <ТПУ:ИПК>1.000</ТПУ:ИПК>
+    <ТПУ:Стаж>
+      <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+      <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+      <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+    </ТПУ:Стаж>
+    <ПериодДосрочноПоСтарости>
+      <Основание>п. 1 ч. 1 ст. 30</Основание>
+      <ТПУ:Стаж>
+        <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+        <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+        <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+      </ТПУ:Стаж>
+    </ПериодДосрочноПоСтарости>
+    <СведенияИПК>
+      <До2015>
+        <ТПУ:ИПК>1.000</ТПУ:ИПК>
+        <ТПУ:Стаж>
+          <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+          <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+          <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+        </ТПУ:Стаж>
+      </До2015>
+      <С2015>
+        <ЗаГод>
+          <Год>2023</Год>
+          <Работодатели>
+            <ТПУ:ИПК>1.000</ТПУ:ИПК>
+            <ПоРаботодателю>
+              <Работодатель>
+                <УТ6:РегНомер>000-000-000001</УТ6:РегНомер>
+                <УТ6:Наименование>Тестовая организация</УТ6:Наименование>
+              </Работодатель>
+              <Период>
+                <УТ6:С>2023-01-01</УТ6:С>
+                <УТ6:По>2023-03-31</УТ6:По>
+              </Период>
+              <Квартал>1</Квартал>
+              <СуммаВыплат>10000.00</СуммаВыплат>
+              <НачисленоСВ>2200.00</НачисленоСВ>
+              <ТПУ:Стаж>
+                <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+                <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+                <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+              </ТПУ:Стаж>
+              <ПериодДосрочноПоСтарости>
+                <Основание>п. 1 ч. 1 ст. 30</Основание>
+                <ТПУ:Стаж>
+                  <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+                  <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+                  <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+                </ТПУ:Стаж>
+              </ПериодДосрочноПоСтарости>
+            </ПоРаботодателю>
+          </Работодатели>
+        </ЗаГод>
+      </С2015>
+    </СведенияИПК>
+    <РасчетИПКДо2015>
+      <РПК>
+        <Сумма>0.00</Сумма>
+        <РасчетнаяИнформация>
+          <Работодатель>
+            <УТ6:РегНомер>000-000-000001</УТ6:РегНомер>
+            <УТ6:Наименование>Тестовая организация</УТ6:Наименование>
+          </Работодатель>
+          <ДанныеПоПериоду>
+            <Период>
+              <УТ6:С>2023-01-01</УТ6:С>
+              <УТ6:По>2023-03-31</УТ6:По>
+            </Период>
+            <СуммаСВ>2200.00</СуммаСВ>
+            <ТПУ:Стаж>
+              <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+              <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+              <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+            </ТПУ:Стаж>
+            <ПериодДосрочноПоСтарости>
+              <Основание>п. 1 ч. 1 ст. 30</Основание>
+              <ТПУ:Стаж>
+                <ТПУ:ВсеГоды>0</ТПУ:ВсеГоды>
+                <ТПУ:ВсеМесяцы>3</ТПУ:ВсеМесяцы>
+                <ТПУ:ВсеДни>0</ТПУ:ВсеДни>
+              </ТПУ:Стаж>
+            </ПериодДосрочноПоСтарости>
+          </ДанныеПоПериоду>
+        </РасчетнаяИнформация>
+      </РПК>
+    </РасчетИПКДо2015>
+    <СФР>
+      <ДатаС>2023-01-01</ДатаС>
+      <УК>Тестовая компания</УК>
+      <УчтеноНаИЛС>
+        <ОПС>0.00</ОПС>
+        <МСК>0.00</МСК>
+        <ДСВ>0.00</ДСВ>
+        <Итого>0.00</Итого>
+      </УчтеноНаИЛС>
+      <ПенсионныеНакопления>
+        <ОПС>0.00</ОПС>
+        <МСК>0.00</МСК>
+        <ДСВ>0.00</ДСВ>
+        <Итого>0.00</Итого>
+      </ПенсионныеНакопления>
+      <Инвестирование>
+        <ОПС>0.00</ОПС>
+        <МСК>0.00</МСК>
+        <ДСВ>0.00</ДСВ>
+        <Итого>0.00</Итого>
+      </Инвестирование>
+      <СуммаПоГарантии>
+        <Восполнение>0.00</Восполнение>
+        <Возмещение>0.00</Возмещение>
+      </СуммаПоГарантии>
+      <ПятилетняяФиксация>
+        <Год>2023</Год>
+        <Сумма>0.00</Сумма>
+      </ПятилетняяФиксация>
+      <СуммаНаКонец2014>0.00</СуммаНаКонец2014>
+      <РазмерДляПередачи>0.00</РазмерДляПередачи>
+      <СуммаДохода>0.00</СуммаДохода>
+      <СуммаУбытка>0.00</СуммаУбытка>
+    </СФР>
+    <Дата>2024-01-01</Дата>
+  </СЗИ-ИЛС>
+  <ds:Signature><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>CiIvc9/eu/bpRhcpnVWEi8haJ47o81wskDnaiILR3sA=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>I1retD2Iz1R2/ZF/u1pVrQEJmC6HcyLbZnQt4FNLJcnPbgqdpldfljr1zaccP6UJAjRMT0wuFZ2Y&#13;
+Mzh26PQTqr9rbK4j+d7U6uzuTrKMPRr8WZDTMprcvGK/cBN7/EEpIGsdBPFdx3Rz+E959fyuWaFk&#13;
+0BRuZn1zcM/OqHKM8nyoSEPGuByVQcVPYOq9G8sPfaTxnS3ZUClE0tEH5ryoRU4eIILuOOrMjXLW&#13;
+1oCf1+XbxfFcaqgwTjEZKti3aT0QHBqw/wRnGEbdEvLu9ldDoUtChW9dDe9fNl/NZdEq/0I5HOnU&#13;
+Uvx+3oh7gDJOGaTRVCmLPmWBVAxot5nLepOkjw==</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIDNzCCAh+gAwIBAgIUbKSa2PgH8iNBuFfdMbK+5NKgK1owDQYJKoZIhvcNAQELBQAwKzEpMCcG&#13;
+A1UEAwwgQ2FzaC1CdXMgWE1MIEZpeHR1cmUgVGVzdCBTaWduZXIwHhcNMjYxMjAzMTQ0MzQyWhcN&#13;
+MzYxMTMwMTQ0MzQyWjArMSkwJwYDVQQDDCBDYXNoLUJ1cyBYTUwgRml4dHVyZSBUZXN0IFNpZ25l&#13;
+cjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMO50FUGFzZ5J7CCccYUnqarC4hu5p/x&#13;
+FxAlKQPGawk2hYOZmZue7bmfwnfbrRDgfXBQJ5TU0mV7YjvWUIC/CoVBNShTlvWzx3Y+xDcNnQbS&#13;
+7wVUgocD7ayONHjzmOySZO+Y2m1M9rRZug3YuSbw+/rf505oYKScMDrh3pCU1x10K7quOu2Uqd9J&#13;
+8Xty7/mEitydoi6JIBuU2pZRKT3PJ3nft9nD+5kf5o+mJm4zUKLJAnk5sMTOhwLwmpxCrc9gRPKF&#13;
+tIdcBTDJvpgg6mOUyWHNIKuWa5B1fApFV++uDALNKQXXohdmVsoc/dKRqzaHw0d9hQ65PN82y/NM&#13;
+O7ymckECAwEAAaNTMFEwHQYDVR0OBBYEFJbpzA1G3Y1CqOzEwMPJ684ahGpSMB8GA1UdIwQYMBaA&#13;
+FJbpzA1G3Y1CqOzEwMPJ684ahGpSMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEB&#13;
+AKnokcCyi00wm8daGidBABmuPedwBlG7Lzvcc41pGIOrUORV1FDQKkefPqgwZQLzUFpXfBZsBb8N&#13;
+9c7nMsLjy3XEtJ4tVvp3vQYioqRuvxsgW0Dy58j+AS+5prHb3nIa23AfWTazVFW5dgGXh1oAXFvy&#13;
+XiglpbDpCT6ijO/1iqkm7wCy+DNyc+AEkKrZlyBNpvs2ebwNHFb+8JwjFZw4fFrxLdpXAvnhHPxo&#13;
++pwEyRaUt1tY3owYHlVkuRkah7fAV05qO742Qj4nedBeib7CnSppPHbMrjP5JAI/yaXI+f2gEqQb&#13;
+uwiQgNujymgdn1pdow/ldDbYhUGe6VBEVG9p0CE=</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature>
+</ЭДСФР>

@@ -102,11 +102,24 @@ box MFO
     participant MFO
 end
 
+participant AttachmentSource as Источник файлов
+
 Client ->> Cash Conveyor : Заполняет заявку на займ
 Cash Conveyor ->> Integration : Передача данных заявки
 
 Integration ->>+ MFO : Создание заявки на займ<br/>POST /api/v1/application<br/>(antifraudProviders, redirectUrls)
 MFO -->>- Integration : Идентификатор заявки (id)
+opt В client.attachments есть вложения
+    Note over MFO,AttachmentSource: Ссылки действуют 24 часа с момента первой выдачи партнёру.<br/>Повторное скачивание не продлевает срок.
+    loop Для каждого вложения
+        MFO->>AttachmentSource: GET по url
+        AttachmentSource-->>MFO: Документ
+        opt Подпись хранится отдельно
+            MFO->>AttachmentSource: GET по signatureUrl
+            AttachmentSource-->>MFO: Файл подписи
+        end
+    end
+end
 
 MFO ->> MFO : Запуск скоринга (асинхронно)
 
